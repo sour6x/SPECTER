@@ -1,3 +1,4 @@
+
 # SPECTER
 
 **Smart Probe for Electronic Circuit Testing, Evaluation and Routing**
@@ -7,7 +8,7 @@ A semi-automated PCB testing and diagnostic platform integrating custom mixed-si
 ![Status: Prototype](https://img.shields.io/badge/Status-Prototype-orange) ![STM32](https://img.shields.io/badge/STM32-F446-blue) ![ESP32](https://img.shields.io/badge/ESP32-S3-red) ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-4B-C51A4A)
 
 <p align="center">
-  <img src="specter-prototype.png" alt="Final assembled SPECTER prototype" width="460">
+  <img src="pics/specter-prototype.png" alt="Final assembled SPECTER prototype" width="460">
 </p>
 <p align="center"><em>Assembled SPECTER prototype with dual probe stages and electronics enclosure.</em></p>
 
@@ -27,7 +28,7 @@ The project was developed as a final-year B.Tech Electronics and Communication E
 
 ## 2. System architecture
 
-<p align="center"><img src="system-architecture.png" alt="SPECTER system block diagram" width="850"></p>
+<p align="center"><img src="pics/system-architecture.png" alt="SPECTER system block diagram" width="850"></p>
 
 The Raspberry Pi 4B acts as the supervisory controller. It communicates with the STM32F446 on the Measurement PCB through USB CDC. The STM32 communicates with the ESP32-S3 on the Generator PCB using a 3.3 V UART link at 115200 baud.
 
@@ -42,12 +43,12 @@ The Raspberry Pi 4B acts as the supervisory controller. It communicates with the
 
 ## 3. Custom PCB hardware
 
-<p align="center"><img src="fabricated-pcbs.jpg" alt="Three fabricated SPECTER PCBs" width="850"></p>
+<p align="center"><img src="pics/fabricated-pcbs.jpg" alt="Three fabricated SPECTER PCBs" width="850"></p>
 <p align="center"><em>Fabricated boards, left to right: Power PCB, Measurement PCB and Generator PCB.</em></p>
 
 ### PCB1 — Power Distribution
 
-<p align="center"><img src="pcb1-power.png" alt="Power PCB 3D render" width="600"></p>
+<p align="center"><img src="pics/pcb1-power.png" alt="Power PCB 3D render" width="600"></p>
 
 PCB1 distributes power from a nominal 24 V DC bench supply to the analog, digital and mechanical subsystems. The board incorporates input fusing, reverse-polarity protection and dedicated switching regulators.
 
@@ -61,9 +62,11 @@ PCB1 distributes power from a nominal 24 V DC bench supply to the analog, digita
 | Motor and auxiliary supply | Adjustable rail |
 | Regulators | AP64500, XL4016E1 and TPS54360B |
 
+[Detailed PCB1 Technical Documentation](docs/pcb1-power.md)
+
 ### PCB2 — Programmable Signal Generator
 
-<p align="center"><img src="pcb2-generator.png" alt="Signal Generator PCB 3D render" width="600"></p>
+<p align="center"><img src="pics/pcb2-generator.png" alt="Signal Generator PCB 3D render" width="600"></p>
 
 PCB2 produces the test stimulus under ESP32-S3 control. The MCP4725 12-bit DAC establishes DC setpoints, while the AD9833 direct digital synthesizer provides AC excitation. A ULN2003 relay driver selects the active output path to the generation probe.
 
@@ -75,9 +78,11 @@ PCB2 produces the test stimulus under ESP32-S3 control. The MCP4725 12-bit DAC e
 
 These values describe the implemented software limits, not independently calibrated electrical performance. Actual outputs depend on load impedance, rail headroom and calibration.
 
+[Detailed PCB2 Technical Documentation](docs/pcb2-generator.md)
+
 ### PCB3 — Measurement and Data Acquisition (SCBiS)
 
-<p align="center"><img src="pcb3-measurement.png" alt="SCBiS Measurement PCB 3D render" width="600"></p>
+<p align="center"><img src="pics/pcb3-measurement.png" alt="SCBiS Measurement PCB 3D render" width="600"></p>
 
 PCB3 captures the electrical response from the measurement probe. Its relay-selected analog front ends condition the incoming signal before multiplexing, buffering, filtering and digitization. The STM32F446 controls measurement modes, acquires ADC samples over SPI and communicates with the host and generator.
 
@@ -96,9 +101,11 @@ PCB3 captures the electrical response from the measurement probe. Its relay-sele
 
 The signal chain is designed to support different electrical measurement modes through a shared ADC. The conversion factors, current-sense reference offset and AC transfer function must be verified during calibration.
 
+[Detailed PCB3 Technical Documentation](docs/pcb3-measurement.md)
+
 ## 4. Dual-probe robotic positioning
 
-<p align="center"><img src="robot-cad.png" alt="CAD model of the dual probe robotic assembly" width="700"></p>
+<p align="center"><img src="pics/robot-cad.png" alt="CAD model of the dual probe robotic assembly" width="700"></p>
 
 The mechanical system consists of two independently movable probe heads: one for stimulus generation and one for measurement. Each head has an X and Y stage driven by geared stepper motors and a servo-actuated vertical slider for spring-loaded probe contact.
 
@@ -110,6 +117,8 @@ The mechanical system consists of two independently movable probe heads: one for
 
 The current prototype does not have encoder feedback or automatic endstop homing. Positioning accuracy and repeatability remain to be characterized.
 
+[Detailed Robotics Documentation](docs/robotics.md)
+
 ## 5. Embedded firmware and host control
 
 | Platform | Responsibility |
@@ -120,9 +129,11 @@ The current prototype does not have encoder feedback or automatic endstop homing
 
 The controllers exchange commands including `PING/PONG`, `MODE/ACK`, `SET` and `STOP`. The Raspberry Pi companion motion service includes a simulation mode. GPIO assignments must be checked against the actual wiring before enabling live motion.
 
+[Detailed Firmware Documentation](docs/firmware.md)
+
 ## 6. Desktop application and Gerber analysis
 
-<p align="center"><img src="software-pcb-viewer.png" alt="SPECTER desktop application showing the PCB viewer" width="850"></p>
+<p align="center"><img src="pics/software-pcb-viewer.png" alt="SPECTER desktop application showing the PCB viewer" width="850"></p>
 
 The desktop application provides an operator interface for PCB design inspection and test planning. Its offline demonstration used the SCBiS Measurement PCB design files.
 
@@ -133,6 +144,8 @@ The desktop application provides an operator interface for PCB design inspection
 - Robot movement and STM32 console control interfaces.
 
 The offline demonstration identified 137 nets and 11 test points. The hardware was disconnected during this demonstration; automatic test sequence execution and live camera registration have not yet been validated.
+
+[Detailed Software Documentation](docs/software.md)
 
 ## 7. Intended test workflow
 
@@ -165,7 +178,51 @@ Potential diagnostic applications include investigation of open traces, solder b
 - Known-good board and controlled fault-fixture testing.
 - Automated fault classification after validation.
 
-## 9. Team
+## 9. Technical documentation
+
+Detailed engineering documentation is available in the [docs](docs/) directory.
+
+| Document | Description |
+| --- | --- |
+| [System Architecture](docs/architecture.md) | System design, subsystem interfaces and operating methodology |
+| [PCB1 — Power Distribution](docs/pcb1-power.md) | Power architecture, voltage regulators and connector specifications |
+| [PCB2 — Signal Generator](docs/pcb2-generator.md) | Programmable excitation, DAC, DDS and output circuitry |
+| [PCB3 — Measurement](docs/pcb3-measurement.md) | Analog front-end design, ADC, measurement circuitry and calibration |
+| [Robotics](docs/robotics.md) | Mechanical design, motor interfaces and probe positioning |
+| [Embedded Firmware](docs/firmware.md) | Controller firmware, communication protocols and commands |
+| [Desktop Software](docs/software.md) | Gerber analysis, PCB visualization and operator interface |
+| [Testing and Validation](docs/validation.md) | Commissioning procedures, calibration and experimental observations |
+| [References](docs/references.md) | Technical references and supporting documentation |
+
+## 10. Repository structure
+
+```
+SPECTER/
+├── docs/
+│   ├── README.md
+│   ├── architecture.md
+│   ├── pcb1-power.md
+│   ├── pcb2-generator.md
+│   ├── pcb3-measurement.md
+│   ├── robotics.md
+│   ├── firmware.md
+│   ├── software.md
+│   ├── validation.md
+│   └── references.md
+├── pics/
+│   ├── specter-prototype.png
+│   ├── system-architecture.png
+│   ├── fabricated-pcbs.jpg
+│   ├── pcb1-power.png
+│   ├── pcb2-generator.png
+│   ├── pcb3-measurement.png
+│   ├── robot-cad.png
+│   └── software-pcb-viewer.png
+├── LICENSE
+└── README.md
+```
+
+## 11. Team
 
 - Sidharth P
 - Vyshnav Harilal
