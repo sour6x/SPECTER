@@ -170,8 +170,3 @@ Potential diagnostic applications include investigation of open traces, solder b
 - Sidharth P
 - Vyshnav Harilal
 - V Raj Narayanan
-
-**Project guide:** Dr. Bharat G Reddy  
-**Institution:** School of Electronics Engineering, VIT-AP University
-
-This repository documents the SPECTER prototype and its final capstone design. Source project files can be added by the team as they become available.
