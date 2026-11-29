@@ -1,0 +1,188 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(uuid "77021b99-a11b-4226-a384-f22fab0cad92")
+	(paper "A3")
+	(lib_symbols)
+	(text "SPECTER SIGNAL / 24V POWER DISTRIBUTION"
+		(at 20 15 0)
+		(effects
+			(font
+				(size 3 3))
+			(justify left top))
+		(uuid "28f1f1a2-4b6c-4faf-8022-b99d69179cd8"))
+	(text "Approved architecture: common GND; non-isolated 5.1V, 5V, +12V, -12V and adjustable motor rails.\nEngineering review revision A. Load, stability, thermal and final factory DFM qualification required."
+		(at 20 28 0)
+		(effects
+			(font
+				(size 1.6 1.6))
+			(justify left top))
+		(uuid "320abee3-792a-49ab-b624-3091bc7eb5e1"))
+	(sheet
+		(at 25 65)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "9deadbea-ba22-4c9e-8846-8d31421f744b")
+		(property "Sheetname" "Input Protection"
+			(at 25 64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "01_Input_Protection.kicad_sch"
+			(at 25 104 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 150 65)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "aa22f5dd-5011-4102-a3aa-bcccd0659287")
+		(property "Sheetname" "Motor Adjustable"
+			(at 150 64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "02_Motor_Adjustable.kicad_sch"
+			(at 150 104 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 275 65)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "83a847da-059a-4508-b59b-164bae07c5dd")
+		(property "Sheetname" "Pi 5V1"
+			(at 275 64 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "03_Pi_5V1.kicad_sch"
+			(at 275 104 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 25 122)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "69d77d60-1ad6-436c-a80f-c1c74a3dea60")
+		(property "Sheetname" "Signal 5V"
+			(at 25 121 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "04_Signal_5V.kicad_sch"
+			(at 25 161 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 150 122)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "140a509e-b714-441d-9f59-37681623c3cc")
+		(property "Sheetname" "Shared 12V"
+			(at 150 121 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "05_Shared_12V.kicad_sch"
+			(at 150 161 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 275 122)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "4a3b3d2b-67c8-4d73-af02-c2e9a396ad41")
+		(property "Sheetname" "Negative 12V"
+			(at 275 121 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "06_Negative_12V.kicad_sch"
+			(at 275 161 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 25 179)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "2f586ad1-2391-4c4a-a7ef-890343ff3509")
+		(property "Sheetname" "Outputs Indicators"
+			(at 25 178 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "07_Outputs_Indicators.kicad_sch"
+			(at 25 218 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 150 179)
+		(size 110 38)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "a8a6371f-faeb-4a71-a8d2-3d3a8ed9c191")
+		(property "Sheetname" "ERC Supplies"
+			(at 150 178 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "08_ERC_Supplies.kicad_sch"
+			(at 150 218 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))))
