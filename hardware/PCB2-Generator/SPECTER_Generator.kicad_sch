@@ -1,0 +1,168 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "898c8279-a426-4891-98b2-7dc08546b8fa")
+	(paper "A4")
+	(lib_symbols)
+	(text "SPECTER GENERATOR BOARD - 160 x 70 mm - REVISION J"
+		(at 20 15 0)
+		(effects
+			(font
+				(size 2.5 2.5))
+			(justify left top))
+		(uuid "af0336f5-2a7b-4372-bbb3-9457b0dbc134"))
+	(text "Targets: DC voltage 0-9 V; DC current 0-500 mA; AC current 500 mA peak-to-peak.\nShared J5 probe connector: OUT and switched RETURN. K1-K6 isolate the selected mode.\nFirmware one-hot selection and dead time required. Analog and thermal prototype validation pending."
+		(at 20 28 0)
+		(effects
+			(font
+				(size 1.6 1.6))
+			(justify left top))
+		(uuid "04ef0bed-43a5-4c01-8044-bcd3b8f28137"))
+	(sheet
+		(at 25 60)
+		(size 110 25)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "30a46103-dcff-45c4-bd66-0779db92b3c3")
+		(property "Sheetname" "01_Power_USB_ESP32"
+			(at 25 59 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "01_Power_USB_ESP32.kicad_sch"
+			(at 25 86 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 155 60)
+		(size 110 25)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "0afad9ce-3251-4ef6-a869-edc8fc2ac444")
+		(property "Sheetname" "02_DAC_Relay_Selection"
+			(at 155 59 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "02_DAC_Relay_Selection.kicad_sch"
+			(at 155 86 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 25 94)
+		(size 110 25)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "77b9b486-f88a-4d82-b9d3-e16af2db0e90")
+		(property "Sheetname" "03_DC_Outputs"
+			(at 25 93 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "03_DC_Outputs.kicad_sch"
+			(at 25 120 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 155 94)
+		(size 110 25)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "d51cf94c-f523-4bb5-9ea3-5bcc765ea682")
+		(property "Sheetname" "04_AC_Generator"
+			(at 155 93 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "04_AC_Generator.kicad_sch"
+			(at 155 120 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 25 128)
+		(size 110 25)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "87d3b237-d750-424e-a0a2-d47673ac48ea")
+		(property "Sheetname" "05_AC_Current_Output"
+			(at 25 127 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "05_AC_Current_Output.kicad_sch"
+			(at 25 154 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 155 128)
+		(size 110 25)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "22402087-0c94-406d-afaa-185846bb2174")
+		(property "Sheetname" "06_UI_Indicators"
+			(at 155 127 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "06_UI_Indicators.kicad_sch"
+			(at 155 154 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top))))
+	(sheet
+		(at 25 210)
+		(size 110 25)
+		(stroke
+			(width 0)
+			(type default))
+		(fill
+			(color 0 0 0 0))
+		(uuid "d645d9e9-7a9e-4a27-8d79-0a66a13fcaf3")
+		(property "Sheetname" "07_Shared_Probe_Output"
+			(at 25 209 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Sheetfile" "07_Shared_Probe_Output.kicad_sch"
+			(at 25 236 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))))
